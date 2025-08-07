@@ -4,7 +4,10 @@
 <button class="option">A. Ronaldo</button>
 <button class="option">B. Novak Djokovic</button>
 <button class="option">C. Rafael Nadal</button>*/
-const element = document.querySelector('.quiz-conatainer')
+const element = document.querySelector('.topic-container')
+const elements = document.querySelector('.quiz-container')
 document.querySelector('.js-sports').addEventListener('click', () =>{
     element.style.display = 'none';
+    elements.style.display = 'flex'
+
 })

@@ -15,7 +15,7 @@ body{
     color: aliceblue;
 }
 
-.quiz-container{
+.topic-container{
     border-style: solid;
     border-width: 1px;
     border-radius: 20px;
@@ -27,6 +27,21 @@ body{
     padding: 40px;
     width: 900px;
     margin: 100px 0 0 300px;
+
+}
+.quiz-container{
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 20px;
+    background-color: black;
+    text-align: center;
+  
+    flex-direction: column;
+    gap: 15px;
+    padding: 40px;
+    width: 900px;
+    margin: 100px 0 0 300px;
+    display: none;
 
 }
 .quiz-container span{
