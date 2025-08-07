@@ -1,0 +1,30 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: rgb(5, 83, 83);
+    color: aliceblue;
+}
+.header{
+    padding: 20px;
+    background-color: rgb(6, 43, 43);
+    color: aliceblue;
+}
+p{
+    text-align: center;
+    font-size: 35px;
+}
+.main-section{
+    text-align: center;
+    
+}
+.play-button{    
+    padding: 10px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.play-button:hover{
+    background-color: rgb(6, 43, 43);
+   
+}
