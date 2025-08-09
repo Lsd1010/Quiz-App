@@ -1,37 +1,33 @@
-const sportsQuestions = [
+import { sportsQuestions } from "./questions.js";
+
+
+const scoreHistory = JSON.parse(localStorage.getItem('scores')) || [
   {
-    question: "Who has won the most Grand Slam titles in tennis history?",
-    options: ["Rafael Nadal", "Roger Federer", "Novak Djokovic"],
-    correctAnswer: "Novak Djokovic"
-  },
-  {
-    question: "Which country has won the most FIFA World Cups?",
-    options: ["Germany", "Brazil", "Italy"],
-    correctAnswer: "Brazil"
-  },
-  {
-    question: "In what sport would you perform a slam dunk?",
-    options: ["Basketball", "Volleyball", "Tennis"],
-    correctAnswer: "Basketball"
-  },
-  {
-    question: "Who holds the record for the most Olympic gold medals?",
-    options: ["Usain Bolt", "Michael Phelps", "Simone Biles"],
-    correctAnswer: "Michael Phelps"
-  },
-  {
-    question: "What is the national sport of Japan?",
-    options: ["Karate", "Sumo Wrestling", "Judo"],
-    correctAnswer: "Sumo Wrestling"
+    name: 'Lesedi',
+    score: 4,
+    topic: 'Sports'
   }
-];
+]
+console.log(scoreHistory);
 
 let currentQuestionIndex = 0;
 let score = 0;
+let playerNameElement = document.querySelector('.js-player-name');
 function renderQuiz() {
   const element = document.querySelector('.topic-container');
   const elements = document.querySelector('.quiz-container');
-
+  const first = document.querySelector('.name-container')
+  
+document.querySelector('.js-next-button').addEventListener('click', () => {
+  let playerName = playerNameElement.value;
+  
+  if (playerName === ""){
+    alert('Enter a name');
+  }else{
+    first.style.display = 'none';
+    element.style.display = 'flex';
+  }
+})
   document.querySelector('.js-sports').addEventListener('click', () => {
     element.style.display = 'none';
     elements.style.display = 'flex';
@@ -41,10 +37,11 @@ function renderQuiz() {
 
 function showQuestion() {
   const { question, options, correctAnswer } = sportsQuestions[currentQuestionIndex];
+  const name = playerNameElement.value;
+  const topic = 'Sports';
 
-  
   document.querySelector('.quiz-container').innerHTML = `
-    <span>Topic: Sports</span>
+    <span>Topic: ${topic}</span>
     <span>QUESTION ${currentQuestionIndex + 1}</span>
     <span>${question}</span>
     ${options.map(option => `<button class="option js-option">${option}</button>`).join('')}
@@ -70,11 +67,21 @@ function showQuestion() {
         <span>Quiz complete!</span>
         <span>Score: ${score}<span>
         `;
+        saveScore(name, score, topic);
+        
       }
     });
   });
 }
 
+function saveScore(name, score, topic){
+  scoreHistory.push({
+    name,
+    score,
+    topic
+  });
+  localStorage.setItem('scores', JSON.stringify(scoreHistory))
+}
 function checkAnswer() {
   setTimeout((button) => {
    

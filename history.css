@@ -4,7 +4,7 @@ body{
     background-color: rgb(5, 83, 83);
     color: aliceblue;
 }
-.header{
+.headers{
     background-color: rgb(6, 43, 43);
     width: 100%;
     padding: 20px 0;
@@ -17,5 +17,11 @@ body{
 
 .history-grid{
     display: grid;
-    grid-template-columns: repeat(2fr 2);
+    grid-template-columns: 1fr 1fr 1fr;
+    font-family: Arial;
+    background-color: black;
+    padding: 15px;
+}
+.header{
+    margin-top: 60px;
 }
