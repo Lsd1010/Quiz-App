@@ -27,7 +27,7 @@ const sportsQuestions = [
 ];
 
 let currentQuestionIndex = 0;
-
+let score = 0;
 function renderQuiz() {
   const element = document.querySelector('.topic-container');
   const elements = document.querySelector('.quiz-container');
@@ -41,7 +41,7 @@ function renderQuiz() {
 
 function showQuestion() {
   const { question, options, correctAnswer } = sportsQuestions[currentQuestionIndex];
-  let verdict = 'Íncorrect';
+
   
   document.querySelector('.quiz-container').innerHTML = `
     <span>Topic: Sports</span>
@@ -53,19 +53,23 @@ function showQuestion() {
 
   document.querySelectorAll('.js-option').forEach(button => {
     button.addEventListener('click', () => {
-      
+    
       if (button.innerHTML === correctAnswer) {
+        score++;
         
       } else {
         console.log('no match');
         
       }
-
-    //  currentQuestionIndex++;
+     
+      currentQuestionIndex++;
       if (currentQuestionIndex < sportsQuestions.length) {
         showQuestion();
       } else {
-        document.querySelector('.quiz-container').innerHTML = `<span>Quiz complete!</span>`;
+        document.querySelector('.quiz-container').innerHTML = `
+        <span>Quiz complete!</span>
+        <span>Score: ${score}<span>
+        `;
       }
     });
   });
@@ -77,5 +81,7 @@ function checkAnswer() {
     button.style.backgroundColor = 'green'
   }, 2000);
 }
+
+
 
 renderQuiz();

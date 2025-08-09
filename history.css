@@ -1,0 +1,21 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: rgb(5, 83, 83);
+    color: aliceblue;
+}
+.header{
+    background-color: rgb(6, 43, 43);
+    width: 100%;
+    padding: 20px 0;
+}
+.heading{
+    text-decoration: none;
+    padding: 20px ;
+    color: aliceblue;
+}
+
+.history-grid{
+    display: grid;
+    grid-template-columns: repeat(2fr 2);
+}
