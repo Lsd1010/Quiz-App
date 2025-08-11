@@ -1,35 +1,83 @@
-body{
+/* Base styles */
+body {
     margin: 0;
     padding: 0;
-    background-color: rgb(5, 83, 83);
+    background: linear-gradient(135deg, #055353, #0a2b2b);
     color: aliceblue;
-}
-.header{
-    background-color: rgb(6, 43, 43);
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  /* Header bar */
+  .header {
+    background-color: rgba(6, 43, 43, 0.85);
     width: 100%;
     padding: 20px 0;
-}
-.heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+  }
+  
+  .heading {
     text-decoration: none;
-    padding: 20px ;
+    padding: 0 20px;
     color: aliceblue;
-}
-p{
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+  }
+  
+  .heading:hover {
+    color: #ffeb3b;
+  }
+  
+  /* Main section */
+  .main-section {
+    text-align: center;
+    margin-top: 80px;
+    animation: fadeIn 1s ease-in;
+  }
+  
+  p {
     text-align: center;
     font-size: 35px;
-}
-.main-section{
-    text-align: center;
-    
-}
-.play-button{    
-    padding: 10px;
-    border-radius: 15px;
+    margin-bottom: 10px;
+  }
+  
+  .sub-text {
+    font-size: 18px;
+    color: #cce7e7;
+    margin-bottom: 30px;
+  }
+  
+  /* Play button */
+  .play-button {
+    padding: 12px 30px;
+    border-radius: 30px;
     border: none;
     cursor: pointer;
-}
-
-.play-button:hover{
-    background-color: rgb(6, 43, 43);
-   
-}
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: #ffeb3b;
+    color: black;
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+  
+  .play-button:hover {
+    background-color: #ffc107;
+    transform: scale(1.05);
+  }
+  
+  /* Animation for fade in */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  

@@ -25,3 +25,60 @@ export const sportsQuestions = [
       correctAnswer: "Sumo Wrestling"
     }
   ];
+
+  export const generalKnowledgeQuestions = [
+    {
+      question: "What is the capital city of France?",
+      options: ["Berlin", "Madrid", "Paris"],
+      correctAnswer: "Paris"
+    },
+    {
+      question: "Which planet is known as the Red Planet?",
+      options: ["Mars", "Venus", "Jupiter"],
+      correctAnswer: "Mars"
+    },
+    {
+      question: "Who wrote the play 'Romeo and Juliet'?",
+      options: ["William Shakespeare", "Mark Twain", "Charles Dickens"],
+      correctAnswer: "William Shakespeare"
+    },
+    {
+      question: "What is the largest ocean on Earth?",
+      options: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean"],
+      correctAnswer: "Pacific Ocean"
+    },
+    {
+      question: "Which language has the most native speakers worldwide?",
+      options: ["English", "Mandarin Chinese", "Spanish"],
+      correctAnswer: "Mandarin Chinese"
+    }
+  ];
+  
+  export const animalQuestions = [
+    {
+      question: "What is the fastest land animal?",
+      options: ["Cheetah", "Lion", "Horse"],
+      correctAnswer: "Cheetah"
+    },
+    {
+      question: "Which animal is known as the King of the Jungle?",
+      options: ["Elephant", "Lion", "Tiger"],
+      correctAnswer: "Lion"
+    },
+    {
+      question: "How many legs does a spider have?",
+      options: ["6", "8", "10"],
+      correctAnswer: "8"
+    },
+    {
+      question: "What mammal is capable of flight?",
+      options: ["Bat", "Flying Squirrel", "Eagle"],
+      correctAnswer: "Bat"
+    },
+    {
+      question: "Which bird is known for mimicking human speech?",
+      options: ["Parrot", "Crow", "Sparrow"],
+      correctAnswer: "Parrot"
+    }
+  ];
+  

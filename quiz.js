@@ -1,4 +1,4 @@
-import { sportsQuestions } from "./questions.js";
+import { sportsQuestions, generalKnowledgeQuestions, animalQuestions } from "./questions.js";
 
 
 const scoreHistory = JSON.parse(localStorage.getItem('scores')) || [
@@ -9,9 +9,11 @@ const scoreHistory = JSON.parse(localStorage.getItem('scores')) || [
   }
 ]
 console.log(scoreHistory);
-
+let currentQuestions = [];
+let currentTopic = '';
 let currentQuestionIndex = 0;
 let score = 0;
+
 let playerNameElement = document.querySelector('.js-player-name');
 function renderQuiz() {
   const element = document.querySelector('.topic-container');
@@ -28,51 +30,89 @@ document.querySelector('.js-next-button').addEventListener('click', () => {
     element.style.display = 'flex';
   }
 })
-  document.querySelector('.js-sports').addEventListener('click', () => {
-    element.style.display = 'none';
-    elements.style.display = 'flex';
-    showQuestion();
-  });
+document.querySelector('.js-sports').addEventListener('click', () => {
+  currentQuestions = sportsQuestions;
+  currentTopic = 'Sports';
+  currentQuestionIndex = 0;
+  score = 0;
+
+  element.style.display = 'none';
+  elements.style.display = 'flex';
+
+  showQuestion();
+});
+
+document.querySelector('.js-general').addEventListener('click', () => {
+  currentQuestions = generalKnowledgeQuestions;
+  currentTopic = 'General Knowledge';
+  currentQuestionIndex = 0;
+  score = 0;
+
+  element.style.display = 'none';
+  elements.style.display = 'flex';
+
+  showQuestion();
+});
+
+document.querySelector('.js-animals').addEventListener('click', () => {
+  currentQuestions = animalQuestions;
+  currentTopic = 'Animals';
+  currentQuestionIndex = 0;
+  score = 0;
+
+  element.style.display = 'none';
+  elements.style.display = 'flex';
+
+  showQuestion();
+});
+
 }
 
+
 function showQuestion() {
-  const { question, options, correctAnswer } = sportsQuestions[currentQuestionIndex];
+  const { question, options, correctAnswer } = currentQuestions[currentQuestionIndex];
   const name = playerNameElement.value;
-  const topic = 'Sports';
 
   document.querySelector('.quiz-container').innerHTML = `
-    <span>Topic: ${topic}</span>
+    <span>Topic: ${currentTopic}</span>
     <span>QUESTION ${currentQuestionIndex + 1}</span>
     <span>${question}</span>
     ${options.map(option => `<button class="option js-option">${option}</button>`).join('')}
-    <span class="verdict js-verdict><span>
+    <span class="verdict js-correct" style="display:none;">Correct</span>
+    <span class="verdict js-inCorrect" style="display:none;">Incorrect</span>
   `;
 
   document.querySelectorAll('.js-option').forEach(button => {
     button.addEventListener('click', () => {
-    
+      const correctElem = document.querySelector('.js-correct');
+      const incorrectElem = document.querySelector('.js-inCorrect');
+
       if (button.innerHTML === correctAnswer) {
         score++;
-        
+        correctElem.style.display = 'inline';
+        incorrectElem.style.display = 'none';
       } else {
-        console.log('no match');
-        
+        correctElem.style.display = 'none';
+        incorrectElem.style.display = 'inline';
       }
-     
+
       currentQuestionIndex++;
-      if (currentQuestionIndex < sportsQuestions.length) {
-        showQuestion();
-      } else {
-        document.querySelector('.quiz-container').innerHTML = `
-        <span>Quiz complete!</span>
-        <span>Score: ${score}<span>
-        `;
-        saveScore(name, score, topic);
-        
-      }
+
+      setTimeout(() => {
+        if (currentQuestionIndex < currentQuestions.length) {
+          showQuestion();
+        } else {
+          document.querySelector('.quiz-container').innerHTML = `
+            <span>Quiz complete!</span>
+            <span>Score: ${score}</span>
+          `;
+          saveScore(name, score, currentTopic);
+        }
+      }, 1000); // delay to show verdict before next question
     });
   });
 }
+
 
 function saveScore(name, score, topic){
   scoreHistory.push({

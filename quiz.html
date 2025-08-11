@@ -2,42 +2,35 @@
 <html>
   <head>
     <title>My Quiz</title>
-
-    <!-- This code is needed for responsive design to work.
-      (Responsive design = make the website look good on
-      smaller screen sizes like a phone or a tablet). -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-    <!-- Here are the CSS files for this page. -->
-  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="quiz.css">
-   
   </head>
   <body>
     <div class="header">
-        <a href="index.html" class="heading">QUIZ APP</a>
-        <a href="history.html" class="heading">highest Score</a> 
-       </div>
-       <div class="quiz">
-        <div class="name-container">
-             <label>Please Enter your name:</label><br><br>
-             <input type="text" class="player-name js-player-name"><button class="next-button js-next-button">Next</button>
-        </div>
-         <div class="topic-container">
-           
-                <span>Sharpen Your Mind — Let's Begin the Quiz!</span>
-                <span>Choose a Topic of your choice</span>
-                <button class="option js-sports">Sports</button>
-                <button class="option">General Knowledge</button>
-                <button class="option">Animals</button>
-           
-         </div>
-         <div class="quiz-container">
-             
-         </div>
-       </div>
-      
+      <a href="index.html" class="heading">QUIZ APP</a>
+      <a href="history.html" class="heading">Highest Score</a>
+    </div>
+
+    <div class="quiz">
+      <div class="name-container">
+        <label>Please Enter your name:</label><br><br>
+        <input type="text" class="player-name js-player-name" placeholder="Type your name...">
+        <button class="next-button js-next-button">Next</button>
+      </div>
+
+      <div class="topic-container">
+        <h2>Sharpen Your Mind 🧠</h2>
+        <p class="sub-text">Choose a topic and test your knowledge!</p>
+        <button class="option js-sports">Sports</button>
+        <button class="option js-general">General Knowledge</button>
+        <button class="option js-animals">Animals</button>
+      </div>
+
+      <div class="quiz-container">
+        <!-- Questions will be rendered here -->
+      </div>
+    </div>
 
     <script type="module" src="quiz.js"></script>
   </body>
