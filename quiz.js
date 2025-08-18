@@ -69,11 +69,43 @@ document.querySelector('.js-animals').addEventListener('click', () => {
 }
 
 
+
+  let selectedbtn = null;
+
+  function selectButton(button){
+    selectedbtn = button;
+
+    document.querySelectorAll('.js-option').forEach(btn => {
+      if (btn !== button){
+        btn.disabled= true;
+      }
+    })
+    
+  }
+
+
+  
+function countDown(count){
+  
+  let intervalId = setInterval(() => {
+    count--;
+    document.querySelector('.js-countdown').innerHTML = count;
+   if (count < 0){
+    clearInterval(intervalId)
+    currentQuestionIndex++;
+    showQuestion(); 
+    
+    }
+    
+  }, 1000)
+}
+    
 function showQuestion() {
   const { question, options, correctAnswer } = currentQuestions[currentQuestionIndex];
   const name = playerNameElement.value;
-
+  let count = 3;
   document.querySelector('.quiz-container').innerHTML = `
+  <div class="countdown js-countdown">3</div>
     <span>Topic: ${currentTopic}</span>
     <span>QUESTION ${currentQuestionIndex + 1}</span>
     <span>${question}</span>
@@ -82,22 +114,41 @@ function showQuestion() {
     <span class="verdict js-inCorrect" style="display:none;">Incorrect</span>
   `;
 
+  
+  
+  countDown(count);
   document.querySelectorAll('.js-option').forEach(button => {
-    button.addEventListener('click', () => {
-      const correctElem = document.querySelector('.js-correct');
-      const incorrectElem = document.querySelector('.js-inCorrect');
 
-      if (button.innerHTML === correctAnswer) {
-        score++;
-        correctElem.style.display = 'inline';
-        incorrectElem.style.display = 'none';
-      } else {
-        correctElem.style.display = 'none';
-        incorrectElem.style.display = 'inline';
+   // button.disabled = true;
+    setTimeout(() => {
+      if (button.innerHTML === correctAnswer){
+        button.style.backgroundColor = 'green';
+        
       }
+    }, 3000)
+
+    button.addEventListener('click', () => {
+      selectedbtn = button;
+      document.querySelectorAll('.js-option').forEach(btn => {
+          if(btn !== selectedbtn){
+            btn.disabled = true;
+          }
+      })
+    
+     const correct = button.innerHTML === correctAnswer;
+    
+      if (correct) {
+        score++;
+        button.style.backgroundColor = 'green';
+       
+      } else {
+        button.style.backgroundColor = 'red'; 
+      }
+      
+      
 
       currentQuestionIndex++;
-
+      
       setTimeout(() => {
         if (currentQuestionIndex < currentQuestions.length) {
           showQuestion();
@@ -108,7 +159,7 @@ function showQuestion() {
           `;
           saveScore(name, score, currentTopic);
         }
-      }, 1000); // delay to show verdict before next question
+      }, 3000); // delay to show verdict before next question
     });
   });
 }
@@ -122,12 +173,7 @@ function saveScore(name, score, topic){
   });
   localStorage.setItem('scores', JSON.stringify(scoreHistory))
 }
-function checkAnswer() {
-  setTimeout((button) => {
-   
-    button.style.backgroundColor = 'green'
-  }, 2000);
-}
+
 
 
 

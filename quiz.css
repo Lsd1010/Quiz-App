@@ -118,4 +118,8 @@ body {
     background-color: red;
     color: white;
   }
-  
+  .countdown{
+    font-size: 45px;
+    text-align: end;
+    color: red;
+  }

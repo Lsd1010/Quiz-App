@@ -77,4 +77,10 @@ body {
     transform: scale(1.02);
     background-color: rgba(0, 0, 0, 0.9);
   }
-  
+  .reset-button{
+    margin: 20px 0 100px 400px;
+    padding: 10px 15px;
+    background-color: #ffeb3b;
+    border-radius: 10px;
+    cursor: pointer;
+  }
