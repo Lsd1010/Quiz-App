@@ -1,3 +1,11 @@
+function shuffleQuestions(array){
+  for (let i = array.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
 export const sportsQuestions = [
     {
       question: "Who has won the most Grand Slam titles in tennis history?",
@@ -82,3 +90,6 @@ export const sportsQuestions = [
     }
   ];
   
+  export const shuffleSports = shuffleQuestions(sportsQuestions);
+  export const shuffleGeneral = shuffleQuestions(generalKnowledgeQuestions);
+  export const shuffleAnimals = shuffleQuestions(animalQuestions);

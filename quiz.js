@@ -1,4 +1,4 @@
-import { sportsQuestions, generalKnowledgeQuestions, animalQuestions } from "./questions.js";
+import { shuffleAnimals, shuffleGeneral, shuffleSports } from "./questions.js";
 
 
 const scoreHistory = JSON.parse(localStorage.getItem('scores')) || [
@@ -8,7 +8,7 @@ const scoreHistory = JSON.parse(localStorage.getItem('scores')) || [
     topic: 'Sports'
   }
 ]
-console.log(scoreHistory);
+console.log(shuffleSports);
 let currentQuestions = [];
 let currentTopic = '';
 let currentQuestionIndex = 0;
@@ -31,7 +31,7 @@ document.querySelector('.js-next-button').addEventListener('click', () => {
   }
 })
 document.querySelector('.js-sports').addEventListener('click', () => {
-  currentQuestions = sportsQuestions;
+  currentQuestions = shuffleSports;
   currentTopic = 'Sports';
   currentQuestionIndex = 0;
   score = 0;
@@ -43,7 +43,7 @@ document.querySelector('.js-sports').addEventListener('click', () => {
 });
 
 document.querySelector('.js-general').addEventListener('click', () => {
-  currentQuestions = generalKnowledgeQuestions;
+  currentQuestions = shuffleGeneral;
   currentTopic = 'General Knowledge';
   currentQuestionIndex = 0;
   score = 0;
@@ -55,7 +55,7 @@ document.querySelector('.js-general').addEventListener('click', () => {
 });
 
 document.querySelector('.js-animals').addEventListener('click', () => {
-  currentQuestions = animalQuestions;
+  currentQuestions = shuffleAnimals;
   currentTopic = 'Animals';
   currentQuestionIndex = 0;
   score = 0;
@@ -70,9 +70,9 @@ document.querySelector('.js-animals').addEventListener('click', () => {
 
 
 
-  let selectedbtn = null;
+let selectedbtn = null;
 
-  function selectButton(button){
+function selectButton(button){
     selectedbtn = button;
 
     document.querySelectorAll('.js-option').forEach(btn => {
@@ -81,22 +81,22 @@ document.querySelector('.js-animals').addEventListener('click', () => {
       }
     })
     
-  }
+}
 
 
   
 function countDown(count){
   
-  let intervalId = setInterval(() => {
-    count--;
-    document.querySelector('.js-countdown').innerHTML = count;
-   if (count < 1){
-    clearInterval(intervalId)
-    currentQuestionIndex++;
-    showQuestion(); 
-    
-    } 
-  }, 1000)
+    let intervalId = setInterval(() => {
+      count--;
+      document.querySelector('.js-countdown').innerHTML = count;
+    if (count < 1){
+      clearInterval(intervalId)
+      currentQuestionIndex++;
+      showQuestion(); 
+      
+      } 
+    }, 1000)
 }
     
 function showQuestion() {
