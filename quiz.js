@@ -90,13 +90,12 @@ function countDown(count){
   let intervalId = setInterval(() => {
     count--;
     document.querySelector('.js-countdown').innerHTML = count;
-   if (count < 0){
+   if (count < 1){
     clearInterval(intervalId)
     currentQuestionIndex++;
     showQuestion(); 
     
-    }
-    
+    } 
   }, 1000)
 }
     
@@ -147,15 +146,17 @@ function showQuestion() {
       
       
 
-      currentQuestionIndex++;
+     // currentQuestionIndex++;
       
       setTimeout(() => {
         if (currentQuestionIndex < currentQuestions.length) {
-          showQuestion();
+          
         } else {
           document.querySelector('.quiz-container').innerHTML = `
             <span>Quiz complete!</span>
             <span>Score: ${score}</span>
+            <button class="restart" onClick="location.href = 'quiz.html'">Play Again</button>
+            <button class="home" onClick="location.href = 'index.html'">Home</button>
           `;
           saveScore(name, score, currentTopic);
         }

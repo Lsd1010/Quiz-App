@@ -88,7 +88,7 @@ body {
     border-radius: 5px;
   }
   
-  .next-button {
+  .next-button, .home, .restart {
     padding: 10px 20px;
     border: none;
     cursor: pointer;
@@ -98,7 +98,17 @@ body {
     font-weight: bold;
     transition: background 0.3s ease;
   }
-  
+  .home, .restart{
+    width: 200px;
+    align-self: center;
+    
+  }
+  .home:hover {
+    background-color: #102c2c;
+  }
+  .restart:hover {
+    background-color: #102c2c;
+  }
   .next-button:hover {
     background-color: #0a5c5c;
   }
