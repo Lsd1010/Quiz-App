@@ -3,7 +3,7 @@ import { shuffleAnimals, shuffleGeneral, shuffleSports } from "../data/questions
 
 const scoreHistory = JSON.parse(localStorage.getItem('scores')) || [
   {
-    name: 'Lesedi',
+    name: 'Vusi',
     score: 4,
     topic: 'Sports'
   }
