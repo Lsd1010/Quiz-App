@@ -87,7 +87,7 @@ function countDown(count){
     let intervalId = setInterval(() => {
       count--;
       document.querySelector('.js-countdown').innerHTML = count;
-    if (count < 1){
+    if (count < 0){
       clearInterval(intervalId)
       currentQuestionIndex++;
       showQuestion(); 
@@ -116,8 +116,7 @@ function showQuestion() {
     document.querySelectorAll('.js-option').forEach(button => {
       setTimeout(() => {
         if (button.innerHTML === correctAnswer){
-          button.style.backgroundColor = 'green';
-          
+          button.style.backgroundColor = 'green';  
         }
       }, 3000)
 
@@ -133,8 +132,7 @@ function showQuestion() {
     
       if (correct) {
         score++;
-        button.style.backgroundColor = 'green';
-       
+        button.style.backgroundColor = 'green'; 
       } else {
         button.style.backgroundColor = 'red'; 
       }
